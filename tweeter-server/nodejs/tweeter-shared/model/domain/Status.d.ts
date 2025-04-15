@@ -1,0 +1,33 @@
+import { StatusDTO } from "../dto/StatusDTO";
+import { PostSegment } from "./PostSegment";
+import { User } from "./User";
+export declare class Status {
+    private _post;
+    private _user;
+    private _timestamp;
+    private _segments;
+    constructor(post: string, user: User, timestamp: number);
+    private getPostSegments;
+    private static getSortedReferences;
+    private static parseUrlReferences;
+    private static parseUrls;
+    private static findUrlEndIndex;
+    private static isLetter;
+    private static parseMentionReferences;
+    private static parseMentions;
+    private static parseNewlines;
+    get post(): string;
+    set post(value: string);
+    get user(): User;
+    set user(value: User);
+    get timestamp(): number;
+    get formattedDate(): string;
+    set timestamp(value: number);
+    get segments(): PostSegment[];
+    set segments(value: PostSegment[]);
+    get dto(): StatusDTO;
+    static fromDTO(dto: StatusDTO | null): Status | null;
+    equals(other: Status): boolean;
+    static fromJson(json: string | null | undefined): Status | null;
+    toJson(): string;
+}
